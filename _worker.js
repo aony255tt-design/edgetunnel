@@ -1,4 +1,3 @@
-import { connect } from 'cloudflare:sockets';
 
 const DEFAULT_UUID = '303e6d53-3d69-4512-986c-f1f5525cf2e5';
 
@@ -56,6 +55,8 @@ async function handleWebSocket(request, userID) {
 }
 
 async function handleTCPOutBound(remoteSocket, addressRemote, portRemote, rawClientData, webSocket, vlessResponseHeader) {
+  const { connect } = await import('cloudflare:sockets');
+  const tcpSocket = connect({ hostname: addressRemote, port: portRemote });
   const tcpSocket = connect({ hostname: addressRemote, port: portRemote });
   remoteSocket.value = tcpSocket;
   tcpSocket.closed.catch(() => safeCloseWebSocket(webSocket));
