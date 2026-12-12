@@ -11,7 +11,7 @@ export default {
     }
     const vlessLink = `vless://${userID}@${host}:443?encryption=none&security=tls&sni=${host}&fp=chrome&type=ws&host=${host}&path=%2F${userID}%3Fed%3D2048#vless-node`;
     if (url.searchParams.has('clash')) {
-      const yaml = 'proxies:\n  - name: vless-node\n    type: vless\n    server: ' + host + '\n    port: 443\n    uuid: ' + userID + '\n    alterId: 0\n    cipher: auto\n    tls: true\n    servername: ' + host + '\n    network: ws\n    ws-opts:\n      path: /' + userID + '?ed=2048\n      headers:\n        Host: ' + host + '\n';
+      const yaml = 'mixed-port: 7890\nallow-lan: false\nmode: rule\nlog-level: info\nproxies:\n  - name: vless-node\n    type: vless\n    server: ' + host + '\n    port: 443\n    uuid: ' + userID + '\n    alterId: 0\n    cipher: auto\n    tls: true\n    servername: ' + host + '\n    network: ws\n    ws-opts:\n      path: /' + userID + '?ed=2048\n      headers:\n        Host: ' + host + '\nproxy-groups:\n  - name: PROXY\n    type: select\n    proxies:\n      - vless-node\nrules:\n  - MATCH,PROXY\n';
       return new Response(yaml, { headers: { 'Content-Type': 'text/yaml; charset=utf-8' } });
     }
     if (url.pathname === '/' + userID || url.pathname === '/sub') {
