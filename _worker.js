@@ -57,7 +57,6 @@ async function handleWebSocket(request, userID) {
 async function handleTCPOutBound(remoteSocket, addressRemote, portRemote, rawClientData, webSocket, vlessResponseHeader) {
   const { connect } = await import('cloudflare:sockets');
   const tcpSocket = connect({ hostname: addressRemote, port: portRemote });
-  const tcpSocket = connect({ hostname: addressRemote, port: portRemote });
   remoteSocket.value = tcpSocket;
   tcpSocket.closed.catch(() => safeCloseWebSocket(webSocket));
   const writer = tcpSocket.writable.getWriter();
